@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
   "description": "Standalone Ghrab Web Dashboard & Serverless API engineered for Vercel with shared DATABASE_URL and Discord REST API.",
   "scripts": {
     "dev": "tsx server/dev.ts",
