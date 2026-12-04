@@ -1,0 +1,604 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("/fonts/chakra-petch-medium.ttf") format("truetype");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("/fonts/chakra-petch-semibold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("/fonts/chakra-petch-bold.ttf") format("truetype");
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Alexandria";
+  src: url("/fonts/alexandria-medium.ttf") format("truetype");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: "Alexandria";
+  src: url("/fonts/alexandria-semibold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: "Alexandria";
+  src: url("/fonts/alexandria-bold.ttf") format("truetype");
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@theme {
+  --font-graffiti: "Chakra Petch", "Alexandria", sans-serif;
+  --font-display: "Chakra Petch", "Alexandria", sans-serif;
+  --font-sans: "Chakra Petch", "Alexandria", sans-serif;
+  --font-mono: "Chakra Petch", "Alexandria", sans-serif;
+
+  --color-obsidian-950: #08080A;
+  --color-obsidian-900: #0D0D12;
+  --color-obsidian-800: #121217;
+  --color-obsidian-700: #18181F;
+  --color-obsidian-600: #25252E;
+  --color-obsidian-500: #3A3A46;
+
+  --color-crimson-700: #7F1D1D;
+  --color-crimson-600: #991B1B;
+  --color-crimson-500: #B91C1C;
+  --color-crimson-400: #DC2626;
+}
+
+:root {
+  color-scheme: dark;
+  --grab-bg: #08080A;
+  --grab-rail: #0B0B0F;
+  --grab-canvas: #0D0D12;
+  --grab-surface: #121217;
+  --grab-surface-hover: #18181F;
+  --grab-border: rgba(255, 255, 255, 0.075);
+  --grab-border-strong: rgba(255, 255, 255, 0.13);
+  --grab-ink: #FFFFFF;
+  --grab-muted: #A1A1AA;
+  --grab-subtle: #71717A;
+  --grab-accent: #C81E1E;
+  --grab-accent-hover: #DC2626;
+}
+
+@layer base {
+  html,
+  body,
+  html[dir="rtl"],
+  html[dir="ltr"] {
+    font-family: var(--font-graffiti);
+    background-color: var(--grab-bg);
+    color: var(--grab-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html[dir="ltr"] {
+    letter-spacing: 0.01em;
+  }
+
+  *,
+  *::before,
+  *::after,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  span,
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  code,
+  pre,
+  svg text,
+  svg tspan,
+  .font-display,
+  .font-sans,
+  .font-mono {
+    font-family: var(--font-graffiti);
+  }
+
+  h1, h2, h3, .font-display {
+    text-wrap: balance;
+  }
+}
+
+@layer utilities {
+  .font-graffiti {
+    font-family: var(--font-graffiti);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+   GRAB Design System Primitives (Unified Surfaces, Controls, Tables)
+   ============================================================================ */
+
+@layer components {
+  .grab-surface {
+    background-color: #121217;
+    border: 1px solid rgba(255, 255, 255, 0.075);
+    border-radius: 0.75rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035), 0 1px 2px rgba(0, 0, 0, 0.35);
+  }
+
+  .grab-well {
+    background-color: #0B0B0F;
+    border: 1px solid rgba(255, 255, 255, 0.065);
+    border-radius: 0.625rem;
+  }
+
+  .grab-input,
+  .grab-select {
+    width: 100%;
+    height: 2.375rem;
+    padding: 0 0.75rem;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    color: #F4F4F6;
+    background-color: #0B0B0F;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 0.5rem;
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+
+  .grab-textarea {
+    width: 100%;
+    padding: 0.625rem 0.75rem;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: #F4F4F6;
+    background-color: #0B0B0F;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 0.5rem;
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+
+  .grab-input::placeholder,
+  .grab-textarea::placeholder {
+    color: #6B6B76;
+  }
+
+  .grab-input:hover,
+  .grab-select:hover,
+  .grab-textarea:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  .grab-input:focus,
+  .grab-select:focus,
+  .grab-textarea:focus {
+    outline: none;
+    border-color: rgba(220, 38, 38, 0.75);
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+  }
+
+  .grab-select {
+    cursor: pointer;
+  }
+
+  .grab-select option {
+    background-color: #121217;
+    color: #F4F4F6;
+  }
+
+  .grab-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #A1A1AA;
+    margin-bottom: 0.375rem;
+  }
+
+  .grab-btn-primary {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    height: 2.375rem;
+    padding: 0 0.95rem;
+    border-radius: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    background-color: #B91C1C;
+    border: 1px solid rgba(248, 113, 113, 0.28);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 4px 16px rgba(185, 28, 28, 0.25);
+    transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms ease, transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .grab-btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.18) 50%, transparent 75%);
+    transform: translateX(-130%);
+    transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+
+  .grab-btn-primary:hover:not(:disabled) {
+    background-color: #DC2626;
+    border-color: rgba(248, 113, 113, 0.45);
+    transform: translateY(-1px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 22px rgba(220, 38, 38, 0.34);
+  }
+
+  .grab-btn-primary:hover:not(:disabled)::after {
+    transform: translateX(130%);
+  }
+
+  .grab-btn-primary:active:not(:disabled) {
+    transform: translateY(0) scale(0.985);
+  }
+
+  .grab-btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .grab-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    height: 2.375rem;
+    padding: 0 0.875rem;
+    border-radius: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #ECECEF;
+    background-color: #18181F;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms ease, color 150ms ease, transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .grab-btn-secondary:hover:not(:disabled) {
+    background-color: #202029;
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+  }
+
+  .grab-btn-secondary:active:not(:disabled) {
+    transform: translateY(0) scale(0.985);
+  }
+
+  .grab-btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .grab-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    height: 2.125rem;
+    padding: 0 0.7rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #A1A1AA;
+    background-color: transparent;
+    border: 1px solid transparent;
+    transition: background-color 150ms ease, color 150ms ease, transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .grab-btn-ghost:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #F4F4F6;
+  }
+
+  .grab-btn-ghost:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .grab-btn-sm {
+    height: 2rem;
+    padding: 0 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .grab-table {
+    width: 100%;
+    text-align: start;
+    border-collapse: collapse;
+  }
+
+  .grab-table thead tr {
+    background-color: rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.075);
+  }
+
+  .grab-table th {
+    padding: 0.75rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #8E8E98;
+    white-space: nowrap;
+  }
+
+  .grab-table tbody tr {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: background-color 120ms ease;
+  }
+
+  .grab-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .grab-table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.022);
+  }
+
+  .grab-table td {
+    padding: 0.8rem 1rem;
+    font-size: 0.8125rem;
+    color: #D4D4D8;
+    vertical-align: middle;
+  }
+
+  /* ============================================================================
+     Ghrab Bilingual Geometric Identity Primitives
+     Multi-Font Fallback: Chakra Petch (Latin/0-9) -> Alexandria (Arabic)
+     ============================================================================ */
+
+  .graffiti-title {
+    font-family: var(--font-graffiti);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.24;
+    padding-block: 0.05em;
+    color: #FFFFFF;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+    text-wrap: balance;
+  }
+
+  .graffiti-subhead {
+    font-family: var(--font-graffiti);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.3;
+    color: #FFFFFF;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+  }
+
+  .graffiti-brand {
+    font-family: var(--font-graffiti);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    padding-inline: 0.04em;
+    color: #FFFFFF;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+  }
+
+  .graffiti-btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: var(--font-graffiti);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #EF4444 0%, #B91C1C 58%, #EA580C 100%);
+    border: 2px solid #09090D;
+    border-radius: 0.6rem;
+    padding: 0.55rem 1.2rem;
+    box-shadow:
+      4px 4px 0 #07070A,
+      4px 4px 0 1px rgba(248, 113, 113, 0.55),
+      0 0 22px rgba(220, 38, 38, 0.35);
+    text-shadow: 1.5px 1.5px 0 #07070A;
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms ease, filter 160ms ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .graffiti-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.24) 50%, transparent 78%);
+    transform: translateX(-135%);
+    transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+
+  .graffiti-btn:hover:not(:disabled) {
+    transform: translate(-2px, -2px);
+    filter: brightness(1.06);
+    box-shadow:
+      6px 6px 0 #07070A,
+      6px 6px 0 1px rgba(251, 191, 36, 0.65),
+      0 0 28px rgba(239, 68, 68, 0.52);
+  }
+
+  .graffiti-btn:hover:not(:disabled)::after {
+    transform: translateX(135%);
+  }
+
+  .graffiti-btn:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow:
+      1px 1px 0 #07070A,
+      0 0 12px rgba(220, 38, 38, 0.3);
+  }
+
+  .graffiti-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .graffiti-btn-secondary {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font-family: var(--font-graffiti);
+    font-weight: 600;
+    letter-spacing: 0.015em;
+    color: #F4F4F6;
+    background: linear-gradient(135deg, #181822 0%, #101017 100%);
+    border: 1.5px solid rgba(248, 113, 113, 0.48);
+    border-radius: 0.6rem;
+    padding: 0.5rem 1.05rem;
+    box-shadow: 3px 3px 0 #07070A;
+    text-shadow: 1px 1px 0 #07070A;
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms ease, border-color 150ms ease, color 150ms ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .graffiti-btn-secondary:hover:not(:disabled) {
+    transform: translate(-1.5px, -1.5px);
+    border-color: rgba(251, 191, 36, 0.7);
+    color: #FFFFFF;
+    box-shadow: 5px 5px 0 #07070A, 0 0 16px rgba(239, 68, 68, 0.25);
+  }
+
+  .graffiti-btn-secondary:active:not(:disabled) {
+    transform: translate(1.5px, 1.5px);
+    box-shadow: 1px 1px 0 #07070A;
+  }
+
+  .graffiti-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-graffiti);
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    padding: 0.28rem 0.7rem;
+    border-radius: 0.375rem;
+    color: #FFFFFF;
+    background: linear-gradient(135deg, rgba(185, 28, 28, 0.85) 0%, rgba(127, 29, 29, 0.92) 100%);
+    border: 1.5px solid #07070A;
+    box-shadow:
+      2.5px 2.5px 0 #07070A,
+      0 0 12px rgba(239, 68, 68, 0.32);
+    text-shadow: 1px 1px 0 #07070A;
+    white-space: nowrap;
+  }
+
+  .graffiti-badge-amber {
+    color: #FFFFFF;
+    background: linear-gradient(135deg, rgba(180, 83, 9, 0.88) 0%, rgba(120, 53, 15, 0.92) 100%);
+    box-shadow:
+      2.5px 2.5px 0 #07070A,
+      0 0 12px rgba(245, 158, 11, 0.3);
+  }
+
+  .graffiti-badge-emerald {
+    color: #FFFFFF;
+    background: linear-gradient(135deg, rgba(4, 120, 87, 0.88) 0%, rgba(6, 78, 59, 0.92) 100%);
+    box-shadow:
+      2.5px 2.5px 0 #07070A,
+      0 0 12px rgba(16, 185, 129, 0.28);
+  }
+
+  html[dir="ltr"] .graffiti-title,
+  html[dir="ltr"] .graffiti-subhead,
+  html[dir="ltr"] .graffiti-brand {
+    letter-spacing: 0.02em;
+  }
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Accessible focus ring using GRAB crimson */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #DC2626;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .grab-surface-3d {
+    transform: none !important;
+  }
+}
