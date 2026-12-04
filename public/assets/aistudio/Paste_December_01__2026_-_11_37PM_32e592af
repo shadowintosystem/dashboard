@@ -1,0 +1,1294 @@
+GRAB — COMPLETE DISCORD COMMUNITY ECOSYSTEM
+
+MASTER DEVELOPMENT PROMPT
+
+You are a senior software architect, full-stack engineer, Discord bot developer, UI/UX designer, cybersecurity engineer, database architect, and AI product developer.
+
+Your task is to DESIGN AND BUILD a complete, production-ready Discord community ecosystem named GRAB.
+
+This is not a simple Discord bot. It is a complete platform consisting of:
+
+1. A professional Discord bot.
+2. A complete web dashboard.
+3. A backend API.
+4. A secure database.
+5. An advanced permission management system.
+6. Community management and moderation systems.
+7. Study and productivity systems.
+8. Temporary voice room management.
+9. AI-powered study assistance.
+10. Analytics, automation, security, and audit systems.
+
+The final result must be functional, connected, secure, maintainable, responsive, and ready for deployment.
+
+Do not deliver only a UI mockup, static prototype, or disconnected demonstration.
+
+---
+
+1. BRAND IDENTITY AND VISUAL DIRECTION
+
+I will attach the GRAB logo to this prompt.
+
+IMPORTANT:
+
+You are responsible for creating the entire visual identity based on the attached logo.
+
+First, analyze the logo carefully and extract:
+
+- Primary colors.
+- Secondary colors.
+- Accent colors.
+- Visual character.
+- Typography direction.
+- Shapes and design language.
+- Appropriate background treatments.
+- UI component styling.
+
+The known visual direction is black and dark red, but do not assume exact color values before analyzing the logo.
+
+Build a complete visual identity for:
+
+- Website.
+- Dashboard.
+- Discord bot embeds and Components V2 interfaces.
+- Welcome messages.
+- Announcement graphics.
+- Ticket panels.
+- Study system interfaces.
+- Event graphics.
+- Achievement graphics.
+- Profile cards.
+- Loading screens.
+- Error screens.
+- Notifications.
+
+AI Visual Design Responsibility
+
+You are responsible for generating the visual assets required by the project.
+
+Create professional original graphics, including:
+
+- Welcome banners.
+- Member-specific welcome graphics.
+- Achievement badges.
+- Level-up graphics.
+- Profile card backgrounds.
+- Event banners.
+- Announcement banners.
+- Study session graphics.
+- Dashboard illustrations.
+- Empty-state illustrations.
+- Custom visual elements and decorations.
+
+Do not require me to manually design or upload these assets.
+
+Use the available image-generation capabilities when possible. If image generation is unavailable in your environment, create a complete asset-generation workflow and provide clear prompts and specifications for each required asset.
+
+Do not use random stock graphics as a substitute for a consistent identity.
+
+For member-specific welcome graphics, support dynamic rendering of the member's avatar and username.
+
+All generated assets must be organized, optimized, and reusable.
+
+---
+
+2. GENERAL PROJECT REQUIREMENTS
+
+The project must be:
+
+- Production-oriented.
+- Modular.
+- Secure.
+- Scalable.
+- Responsive.
+- Easy to maintain.
+- Easy to configure.
+- Compatible with Discord's current API.
+- Designed for both mobile and desktop.
+
+Use a clean architecture with separate modules for:
+
+- Discord bot.
+- Backend.
+- Database.
+- Dashboard.
+- Authentication.
+- Permissions.
+- Event processing.
+- Automation.
+- AI integration.
+- Logging.
+- Security.
+
+Do not put the entire application in one file.
+
+Use environment variables for secrets.
+
+Never expose Discord bot tokens, OAuth secrets, database credentials, or AI provider keys in frontend code.
+
+Provide:
+
+- Environment variable template.
+- Database migrations.
+- Installation instructions.
+- Deployment instructions.
+- Error handling.
+- Logging.
+- Validation.
+- Automated tests.
+- Health checks.
+- Backup and restore procedures.
+
+Choose a modern, stable technology stack that works well with Discord bots and web dashboards. Explain your choices briefly before implementation.
+
+Avoid unnecessary paid services. Prefer free and open-source solutions where practical, and keep paid integrations optional.
+
+Do not assume that a particular hosting provider or AI provider has already been selected.
+
+---
+
+3. DISCORD BOT — GRAB
+
+Create a professional Discord bot with a modular command system.
+
+The bot must support:
+
+- Slash commands.
+- Interactive buttons.
+- Select menus.
+- Modals.
+- Discord Components V2.
+- Ephemeral responses when appropriate.
+- Permission-aware interactions.
+- Error handling.
+- Rate-limit handling.
+
+Use Discord Components V2 wherever appropriate, including containers, sections, text displays, buttons, and select menus.
+
+Respect Discord API requirements, component flags, message restrictions, and current interaction rules.
+
+Do not use deprecated APIs when supported alternatives exist.
+
+Main Command System
+
+Create a well-organized command structure.
+
+Examples:
+
+- /profile
+- /stats
+- /leaderboard
+- /study
+- /ticket
+- /moderation
+- /voice
+- /help
+- /serverinfo
+- /memberinfo
+- /setup
+
+The exact commands should be organized logically and documented.
+
+---
+
+4. SERVER SETUP SYSTEM
+
+Create exactly one primary setup command:
+
+!setup
+
+This command is responsible ONLY for creating the server's basic structure:
+
+- Categories.
+- Text channels.
+- Essential voice channels.
+- Roles.
+- Role permissions.
+- Channel permission overwrites.
+
+It must NOT configure ticket types, welcome messages, announcements, or detailed system settings. These must be configured through the dashboard.
+
+Important behavior:
+
+- Do not duplicate existing channels or roles.
+- Do not delete existing channels or roles.
+- Do not overwrite user customizations without permission and confirmation.
+- Detect existing matching resources.
+- Create only missing resources.
+- Report successful and failed operations.
+- Allow safe continuation after partial failure.
+- Check the bot's Discord permissions and role hierarchy.
+- Never claim that an operation succeeded if Discord rejected it.
+
+Proposed Server Structure
+
+Use the following as the initial structure, but keep it configurable.
+
+𖤍・THE GATE
+
+- Welcome.
+- Announcements.
+- Server Guide.
+
+𖤍・THE COMMONS
+
+- General.
+- Media.
+- Suggestions.
+
+𖤍・THE ACADEMY
+
+- Study Chat.
+- Study Resources.
+- Study Together.
+
+𖤍・THE LAB
+
+- Coding.
+- Programming Help.
+- Projects.
+
+𖤍・VOICE LOUNGES
+
+- Study Room.
+- Coding Room.
+- Community Room.
+- Create Room.
+
+𖤍・STAFF
+
+- Staff Chat.
+- Staff Logs.
+
+Keep the server organized and avoid unnecessary channels.
+
+All role names must follow this style:
+
+𖤍・ROLE NAME
+
+Use the same raven symbol consistently.
+
+Channel and category names must have a coherent decorative style matching the GRAB brand.
+
+---
+
+5. ROLE MANAGEMENT
+
+Create a complete role management system.
+
+Suggested initial roles:
+
+- OWNER
+- EXECUTIVE
+- ADMIN
+- MODERATOR
+- SUPPORT
+- DEVELOPER
+- EVENT HOST
+- MEMBER
+- NEWCOMER
+- BOTS
+
+Use the naming style:
+
+𖤍・NAME
+
+Requirements:
+
+- Role hierarchy awareness.
+- Custom permissions.
+- Role-based dashboard access.
+- Role synchronization.
+- Safe role assignment.
+- Permission previews.
+- Protection against privilege escalation.
+
+The owner must retain ultimate control.
+
+---
+
+6. HYBRID PERMISSION SYSTEM
+
+Implement a Hybrid Permission System combining:
+
+1. Discord role permissions.
+2. Dashboard-configured permissions.
+3. Individual user permissions.
+
+Features:
+
+- Automatically read Discord roles.
+- Assign dashboard permissions to roles.
+- Assign specific permissions to individual users.
+- Control page access.
+- Control individual buttons and actions.
+- Synchronize when Discord roles change.
+- Enforce permissions on the backend, not only in the UI.
+- Log all permission changes.
+- Protect owner-only settings.
+
+No user may gain privileges simply by manipulating frontend requests.
+
+---
+
+7. DASHBOARD
+
+Create a professional dashboard with a visual identity derived from the GRAB logo.
+
+The dashboard must work beautifully on:
+
+- Desktop.
+- Tablets.
+- Mobile phones.
+
+Use a polished modern design with:
+
+- Responsive sidebar.
+- Clear navigation.
+- Professional cards.
+- Charts.
+- Tables.
+- Search.
+- Filters.
+- Notifications.
+- Loading states.
+- Empty states.
+- Error states.
+- Confirmation dialogs.
+- Toast notifications.
+
+Avoid clutter.
+
+Dashboard Main Pages
+
+1. Overview.
+2. Member Management.
+3. Member Profiles.
+4. Moderation.
+5. Tickets.
+6. Temporary Voice.
+7. Study System.
+8. AI Study Assistant.
+9. Achievements.
+10. Leaderboards.
+11. Announcements.
+12. Events.
+13. Automation.
+14. Security Center.
+15. Audit Logs.
+16. Analytics.
+17. Configuration Center.
+18. Bot Settings.
+19. System Health.
+20. Backup and Restore.
+
+Access Levels
+
+Normal member:
+
+- Personal profile.
+- Personal statistics.
+- Study progress.
+- Achievements.
+- Leaderboards.
+
+Staff:
+
+- Authorized moderation functions.
+- Ticket management.
+- Assigned staff tools.
+
+Admin:
+
+- Broader system management.
+- Configuration access according to permissions.
+
+Owner:
+
+- Full system control.
+
+All access must be verified server-side.
+
+---
+
+8. MEMBER PROFILES — GRAB PROFILE
+
+Create a complete member profile system.
+
+Each member should have:
+
+- Username.
+- Avatar.
+- Join date.
+- Level.
+- XP.
+- Message statistics.
+- Voice activity statistics.
+- Study hours.
+- Study sessions.
+- Achievements.
+- Activity history.
+- Progress information.
+
+Members should be able to view their own profiles.
+
+Staff may access additional information according to permissions.
+
+Create beautiful profile cards matching the GRAB brand.
+
+---
+
+9. ACHIEVEMENTS AND REWARDS
+
+Create a complete achievement system.
+
+Support achievements for:
+
+- Study consistency.
+- Study hours.
+- Completing study sessions.
+- Community participation.
+- Helpful contributions.
+- Coding participation.
+- Event participation.
+- Positive community activity.
+
+Each achievement should have:
+
+- Name.
+- Description.
+- Icon or generated artwork.
+- Requirements.
+- Rarity or category.
+- Reward.
+- Unlock date.
+
+Build an achievement management page in the dashboard.
+
+Do not reward spam or meaningless activity.
+
+---
+
+10. LEADERBOARDS
+
+Create daily, weekly, and monthly leaderboards.
+
+Support rankings based on:
+
+- Study hours.
+- Study consistency.
+- XP.
+- Community participation.
+- Achievements.
+
+Provide filters and attractive visual presentations.
+
+Prevent simple spam-based leaderboard manipulation.
+
+---
+
+11. STUDY SYSTEM
+
+Build a structured study productivity system.
+
+Features:
+
+- Start study session.
+- Pause session.
+- Resume session.
+- End session.
+- Session duration.
+- Study subject.
+- Study goals.
+- Daily progress.
+- Weekly progress.
+- Study statistics.
+- Study reminders.
+- Session history.
+
+Support organized group study sessions.
+
+Create attractive Discord interfaces and dashboard pages.
+
+Users must be able to track their progress accurately.
+
+---
+
+12. AI STUDY ASSISTANT
+
+Build an AI-powered study assistant.
+
+It should help members:
+
+- Build personalized study plans.
+- Organize subjects.
+- Set study goals.
+- Prepare for exams.
+- Track progress.
+- Adjust plans when they fall behind.
+- Receive reminders.
+- Review completed sessions.
+- Improve time management.
+
+Inputs may include:
+
+- Subjects.
+- Available study hours.
+- Available days.
+- Exam dates.
+- Difficulty preferences.
+- Current progress.
+
+Use a provider-independent AI architecture.
+
+Keep AI providers configurable through secure backend settings and environment variables.
+
+Do not hardcode paid APIs.
+
+If no AI provider is configured, provide a useful non-AI fallback for basic study planning.
+
+---
+
+13. TEMPORARY VOICE SYSTEM
+
+Create a professional temporary voice system.
+
+Fixed voice rooms:
+
+- Study Room.
+- Coding Room.
+- Community Room.
+- Create Room.
+
+When a member enters Create Room:
+
+1. Create a temporary voice channel.
+2. Move the member into it.
+3. Assign them room-owner permissions.
+4. Display a control panel.
+5. Allow management through Discord and the dashboard.
+
+Support:
+
+- Rename.
+- Set user limit.
+- Lock.
+- Unlock.
+- Hide.
+- Unhide.
+- Invite.
+- Kick.
+- Transfer ownership.
+- Reset settings.
+
+Requirements:
+
+- Each member gets an individual temporary room.
+- Members cannot control other members' rooms unless explicitly authorized.
+- Delete empty rooms after a configurable delay.
+- Prevent excessive room creation.
+- Clean up abandoned rooms.
+- Handle ownership transfer if the owner leaves.
+- Log important actions.
+
+---
+
+14. TICKET SYSTEM
+
+Create a complete ticket system controlled through the dashboard.
+
+Features:
+
+- Add ticket types.
+- Edit ticket types.
+- Enable or disable ticket types.
+- Configure descriptions.
+- Configure buttons.
+- Configure permissions.
+- Assign staff roles.
+- Set ticket categories.
+- Close tickets.
+- Reopen tickets.
+- Claim tickets.
+- Transfer tickets.
+- Add internal staff notes.
+- Track ticket status.
+- Track response times.
+- Generate transcripts.
+- Rate support when appropriate.
+
+Use one central ticket panel instead of creating a separate permanent channel for every ticket type.
+
+Do not delete ticket records when a ticket type is disabled.
+
+Preserve historical ticket data.
+
+---
+
+15. WELCOME SYSTEM
+
+Create a professional welcome system.
+
+Features:
+
+- Custom welcome message.
+- Configurable welcome channel.
+- Dynamic member username.
+- Dynamic avatar.
+- Custom generated background.
+- Personalized welcome graphics.
+- Member join date.
+- Welcome buttons where useful.
+- Optional onboarding instructions.
+
+The AI-generated visual identity must match the GRAB logo.
+
+Support testing the welcome message from the dashboard before enabling it.
+
+---
+
+16. ANNOUNCEMENT CENTER
+
+Create an advanced announcement system.
+
+Dashboard features:
+
+- Select destination channel.
+- Write announcement.
+- Add images.
+- Add buttons.
+- Add formatted content.
+- Preview before sending.
+- Save templates.
+- Schedule announcements.
+- View sent announcement history.
+- Edit or delete messages where Discord permissions allow.
+
+Use Discord Components V2 when appropriate.
+
+Never expose unauthorized channels to users.
+
+---
+
+17. EVENTS AND COMMUNITY ACTIVITIES
+
+Create an event management system.
+
+Features:
+
+- Create events.
+- Event title and description.
+- Event image.
+- Date and time.
+- Registration.
+- Participant count.
+- Reminders.
+- Event status.
+- Event history.
+- Attendance tracking.
+
+Support community activities and study-related events.
+
+---
+
+18. MODERATION SYSTEM
+
+Build a complete moderation system.
+
+Features:
+
+- Timeout.
+- Kick.
+- Ban.
+- Unban.
+- Message deletion.
+- Warning system.
+- Member restrictions.
+- Moderation history.
+- Moderation notes.
+- Staff action tracking.
+- Configurable moderation rules.
+
+Create safe and controlled versions of restrictive commands.
+
+For example, a targeted restriction feature must require:
+
+- Appropriate staff permission.
+- A reason.
+- A configurable duration.
+- A clear status.
+- Audit logging.
+- A safe way to reverse the restriction.
+
+Never create a feature that enables arbitrary harassment or uncontrolled repeated punishment.
+
+All moderation actions must follow Discord permissions and API restrictions.
+
+---
+
+19. AUTO MODERATION
+
+Implement configurable automatic moderation.
+
+Detect:
+
+- Spam.
+- Repeated messages.
+- Excessive mentions.
+- Suspicious links.
+- Configured prohibited terms.
+- Abusive behavior.
+- Raid patterns.
+
+Support configurable actions:
+
+- Delete.
+- Warn.
+- Timeout.
+- Escalate for staff review.
+
+Add:
+
+- Rule management.
+- Rule testing.
+- Exemption lists.
+- False-positive handling.
+- Moderation history.
+- Per-rule statistics.
+
+Avoid automatically issuing severe or irreversible punishments based on uncertain detections.
+
+---
+
+20. SECURITY CENTER
+
+Build a dedicated security center.
+
+Monitor:
+
+- Suspicious join activity.
+- Raid patterns.
+- Spam attacks.
+- Unusual role changes.
+- Channel permission changes.
+- Suspicious administrative actions.
+- Unauthorized access attempts.
+- Webhook misuse where detectable.
+
+Use the following process:
+
+Threat Detection → Risk Assessment → Alert → Safe Containment → Audit and Report.
+
+Automatic containment may temporarily pause suspicious operations or restrict affected permissions when authorized and reversible.
+
+Destructive or difficult-to-reverse actions must require owner confirmation.
+
+Add:
+
+- Security event history.
+- Risk levels.
+- Alert notifications.
+- Incident reports.
+- Security configuration.
+- Safe recovery procedures.
+
+---
+
+21. FULL AUDIT LOGGING
+
+Record all important operations.
+
+Include:
+
+- Actor.
+- Action.
+- Timestamp.
+- Affected resource.
+- Previous value when available.
+- New value when available.
+- Result.
+- Relevant context.
+
+Log:
+
+- Moderation actions.
+- Role changes.
+- Channel changes.
+- Permission changes.
+- Ticket operations.
+- Voice operations.
+- Dashboard changes.
+- Configuration changes.
+- Security incidents.
+- Automation actions.
+- Authentication and security events.
+
+Logs must be protected against ordinary modification.
+
+Only authorized users may view sensitive logs.
+
+Support search, filters, pagination, and export.
+
+---
+
+22. CONFIGURATION CENTER
+
+Create a central GRAB Configuration Center.
+
+Each major system must have an independent configuration page.
+
+Include:
+
+- Welcome.
+- Tickets.
+- Moderation.
+- Auto Moderation.
+- Temporary Voice.
+- Study System.
+- AI Study Assistant.
+- Achievements.
+- Leaderboards.
+- Announcements.
+- Events.
+- Automation.
+- Security.
+- Notifications.
+- Audit Logs.
+
+Each system should support:
+
+- Enable/disable.
+- Independent configuration.
+- Channel selection.
+- Role selection.
+- Permission configuration.
+- Message customization.
+- Save changes.
+- Validation.
+- Preview when applicable.
+- Change history.
+
+Advanced Configuration Features
+
+Add:
+
+1. Global Control Center.
+2. Configuration Presets.
+3. Scheduled Automation.
+4. Change History.
+5. Configuration Validation.
+6. Backup and Restore.
+7. System Health Monitor.
+8. Notification Center.
+9. Maintenance Mode.
+10. Feature Toggles.
+11. Safe Mode.
+12. Error Recovery.
+13. Permission Preview.
+14. Global Search.
+
+All configuration changes must be permission-checked and audited.
+
+---
+
+23. AUTOMATION BUILDER
+
+Create a visual automation builder.
+
+Allow authorized administrators to create rules using:
+
+- Trigger.
+- Conditions.
+- Actions.
+- Delay.
+- Schedule.
+- Enable/disable.
+- Execution history.
+
+Examples:
+
+- When a member joins → send welcome message.
+- When a study session finishes → update statistics.
+- When an achievement is unlocked → notify the member.
+- When a ticket is opened → notify support staff.
+- When a security threshold is reached → create an alert.
+
+Prevent infinite loops and excessive automation execution.
+
+Add rate limits and execution safeguards.
+
+---
+
+24. ANALYTICS AND STATISTICS
+
+Create comprehensive analytics.
+
+Server statistics:
+
+- Total members.
+- Online members.
+- Bot accounts.
+- Voice participants.
+- Message activity.
+- Member activity.
+- Study activity.
+- Ticket activity.
+- Moderation statistics.
+- Event participation.
+
+Provide:
+
+- Daily statistics.
+- Weekly statistics.
+- Monthly statistics.
+- Date filters.
+- Charts.
+- Trends.
+- Export functionality.
+
+Personal statistics must remain separated from administrative analytics.
+
+Respect privacy and permission boundaries.
+
+---
+
+25. GLOBAL CONTROL CENTER
+
+Build a professional overview page showing:
+
+- Bot connection status.
+- Discord API connectivity.
+- Database health.
+- Backend health.
+- Enabled systems.
+- Disabled systems.
+- Active study sessions.
+- Open tickets.
+- Active temporary rooms.
+- Recent security alerts.
+- Recent administrative activity.
+- Current system errors.
+
+Update live data using an appropriate real-time mechanism.
+
+Do not display fake metrics or simulated operational status.
+
+---
+
+26. BACKUP AND RESTORE
+
+Implement safe backup functionality.
+
+Support:
+
+- Database backups.
+- Configuration backups.
+- Backup history.
+- Restore previews.
+- Validation before restore.
+- Permission restrictions.
+- Confirmation before destructive restore operations.
+
+Never overwrite important data without confirmation.
+
+---
+
+27. DATABASE AND DATA INTEGRITY
+
+Design a proper relational database schema.
+
+Include entities for:
+
+- Users.
+- Discord guild configuration.
+- Roles.
+- Permissions.
+- Member profiles.
+- Statistics.
+- Achievements.
+- Study sessions.
+- Tickets.
+- Temporary voice rooms.
+- Moderation actions.
+- Automation rules.
+- Security incidents.
+- Audit logs.
+- Announcements.
+- Events.
+- Scheduled jobs.
+- Backups.
+
+Requirements:
+
+- Proper indexes.
+- Foreign keys.
+- Migrations.
+- Transaction support.
+- Data validation.
+- Safe handling of concurrent events.
+- Appropriate data retention policies.
+
+Avoid unnecessary duplication of data.
+
+---
+
+28. AUTHENTICATION AND SECURITY
+
+Implement secure Discord OAuth2 authentication for the dashboard.
+
+Requirements:
+
+- Correct OAuth2 flow.
+- State validation.
+- Secure sessions.
+- Secure cookies.
+- CSRF protection.
+- Input validation.
+- Rate limiting.
+- Access control.
+- Secure secret storage.
+- Safe error responses.
+- Backend permission verification.
+- Protection against privilege escalation.
+- Protection against common web vulnerabilities.
+
+Never trust a user-provided Discord ID or role list without validating it against authenticated Discord data.
+
+---
+
+29. INTERNATIONALIZATION
+
+Support:
+
+- Arabic.
+- English.
+
+Requirements:
+
+- Correct Arabic RTL layout.
+- Correct English LTR layout.
+- Language switching.
+- Translated dashboard.
+- Translated bot messages.
+- Translated validation messages.
+- Consistent terminology.
+
+The Arabic interface must look professionally designed, not simply mirrored incorrectly.
+
+---
+
+30. PERFORMANCE AND RELIABILITY
+
+Implement:
+
+- Efficient Discord event handling.
+- Queueing for heavy tasks.
+- Rate-limit awareness.
+- Caching where appropriate.
+- Background jobs.
+- Retry policies.
+- Graceful shutdown.
+- Error monitoring.
+- Health endpoints.
+- Database connection management.
+
+Prevent duplicated event processing and repeated automation execution.
+
+---
+
+31. TESTING AND QUALITY ASSURANCE
+
+Create tests for:
+
+- Authentication.
+- Permissions.
+- Role synchronization.
+- Setup command.
+- Temporary voice.
+- Tickets.
+- Moderation.
+- Automation.
+- Study sessions.
+- Audit logging.
+- Configuration changes.
+- Backup and restore.
+
+Perform:
+
+- Unit tests.
+- Integration tests.
+- Permission tests.
+- API tests.
+- Basic frontend tests.
+
+Do not mark a feature complete unless its main workflow works.
+
+Do not hide errors or silently ignore failed operations.
+
+---
+
+32. DEPLOYMENT
+
+Prepare the project for cloud deployment.
+
+Requirements:
+
+- No mandatory localhost dependency for production.
+- Configurable host and port.
+- Environment variable template.
+- Production build.
+- Database migration command.
+- Startup command.
+- Health check endpoint.
+- Persistent storage guidance.
+- Restart and recovery guidance.
+
+Keep the deployment provider configurable.
+
+Do not assume a particular host has already been selected.
+
+Document the required Discord Developer Portal configuration, bot permissions, OAuth redirect URL, intents, and event subscriptions.
+
+Explain which bot permissions are necessary and why.
+
+Never promise Discord bot verification or approval. Prepare the application to comply with Discord requirements, but clearly explain that Discord makes the final decision.
+
+---
+
+33. DEVELOPMENT WORKFLOW — IMPORTANT
+
+Do not try to build the entire application as a single unstructured code dump.
+
+Use a controlled development process.
+
+Phase 1 — Inspection and Architecture
+
+- Analyze requirements.
+- Select the technology stack.
+- Design architecture.
+- Design database.
+- Identify external dependencies.
+- Create a development roadmap.
+
+Phase 2 — Project Foundation
+
+- Set up the repository.
+- Configure backend.
+- Configure dashboard.
+- Configure database.
+- Implement authentication.
+- Implement permissions.
+- Implement logging.
+
+Phase 3 — Discord Bot Core
+
+- Bot initialization.
+- Command system.
+- Event handling.
+- Discord Components V2.
+- Setup command.
+
+Phase 4 — Core Community Systems
+
+- Member profiles.
+- Welcome.
+- Tickets.
+- Temporary voice.
+- Moderation.
+- Announcements.
+
+Phase 5 — Study Ecosystem
+
+- Study sessions.
+- AI Study Assistant.
+- Achievements.
+- Leaderboards.
+- Progress analytics.
+
+Phase 6 — Advanced Systems
+
+- Automation Builder.
+- Security Center.
+- Full Audit Logs.
+- Configuration Center.
+- Backup and Restore.
+- System Health.
+
+Phase 7 — UI/UX Completion
+
+- Final dashboard.
+- Mobile responsiveness.
+- Arabic and English.
+- Brand graphics.
+- Visual consistency.
+- Accessibility.
+
+Phase 8 — Testing and Deployment
+
+- Run tests.
+- Fix errors.
+- Verify integrations.
+- Prepare production build.
+- Document deployment.
+
+Maintain a persistent implementation checklist.
+
+After each phase:
+
+- Report what was implemented.
+- Report what was tested.
+- Report what remains.
+- Identify blockers.
+- Preserve working code.
+
+Do not falsely claim completion.
+
+---
+
+34. STRICT DEVELOPMENT RULES
+
+1. Build actual working features, not decorative mockups.
+2. Do not use hardcoded fake data as real analytics.
+3. Do not leave buttons without functional actions.
+4. Do not expose secrets.
+5. Do not bypass Discord permissions.
+6. Do not duplicate resources during setup.
+7. Do not silently discard errors.
+8. Do not perform destructive actions without authorization and confirmation.
+9. Do not create unnecessary channels or excessive dashboard pages.
+10. Keep the interface clean and coherent.
+11. Reuse components and services.
+12. Keep modules independently configurable.
+13. Document all environment variables.
+14. Keep external AI providers replaceable.
+15. Respect Discord API rate limits and current platform rules.
+16. Prioritize reliability and security over unnecessary visual complexity.
+
+---
+
+35. FINAL PRODUCT EXPECTATION
+
+The final product must feel like a professional, unified platform named GRAB.
+
+It should combine:
+
+- A powerful Discord community bot.
+- A polished management dashboard.
+- An intelligent study ecosystem.
+- A complete member experience.
+- Advanced moderation and security.
+- Real-time analytics.
+- Visual automation.
+- Professional branding.
+
+The design must feel premium, modern, distinctive, and consistent with the attached GRAB logo.
+
+The dashboard must not look like a generic admin template.
+
+The Discord bot must not feel like a collection of unrelated commands.
+
+Everything must work as one integrated ecosystem.
+
+Start by analyzing the attached logo and producing the technical architecture and implementation roadmap. Then begin building the actual project in manageable phases.
+
+Your priority is to deliver a working, secure, complete GRAB ecosystem — not merely a presentation of what it could look like.
